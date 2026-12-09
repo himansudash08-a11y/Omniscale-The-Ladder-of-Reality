@@ -185,7 +185,11 @@ export class Hud {
     return this.hubLayer;
   }
 
+  private lastScale = NaN;
   setScale(exp: number): void {
+    const r = Math.round(exp * 10) / 10;
+    if (r === this.lastScale) return;
+    this.lastScale = r;
     const c = Math.max(R_MIN, Math.min(R_MAX, exp));
     this.rulerMark.style.bottom = this.rulerPct(c) + '%';
     this.rulerVal.innerHTML = `10<sup>${exp.toFixed(1)}</sup> m`;

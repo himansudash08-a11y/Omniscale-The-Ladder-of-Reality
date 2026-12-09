@@ -27,3 +27,4 @@
 - Tour is a controller (not a level): hash stays #/tour while it calls engine.go() per segment and each level's tourCamera(p). 21 segments, 289 s, loops forever; tags stay visible during the tour (honesty rule) and are repeated in every caption.
 - Clicking the canvas during the tour = drop into free-explore at that level (hash replaced, no reload); ←/→ skip, Space pauses, Esc exits to hub.
 - Soundtrack is fully generative WebAudio (procedural reverb IR, detuned pads per wing mood, pentatonic arp with feedback delay, sub drone, transition whooshes). Browsers block audio before a gesture, so the tour runs silently until the first click/key; M mutes.
+- Standish J2000 mean semi-major axes replace osculating values (Saturn was 0.7% off Kepler III; caught by test).

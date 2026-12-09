@@ -5,5 +5,5 @@
 - [x] 2. Wing A — 11 dimensions + 4D viewer
 - [x] 3. Wing B — Kardashev I–VII + gauge + Great Silence
 - [x] 4. Grand Tour + audio + free explore help
-- [ ] 5. Tests, README, SUMMARY, demo script
+- [x] 5. Tests, README, SUMMARY, demo script
 - [ ] Stretch: Dyson builder / compare universes / touch
