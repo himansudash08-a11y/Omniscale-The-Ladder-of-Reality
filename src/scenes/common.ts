@@ -22,9 +22,11 @@ export function glowTexture(inner = 'rgba(255,255,255,1)', mid = 'rgba(255,255,2
 }
 
 export function glowSprite(color: THREE.ColorRepresentation, scale: number, intensity = 1): THREE.Sprite {
-  const m = new THREE.SpriteMaterial({ map: glowTexture(), color: new THREE.Color(color).multiplyScalar(intensity), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true });
+  // Crisp look: a tighter falloff and a smaller footprint, so glows read as light, not haze.
+  const tex = Q.crisp ? glowTexture('rgba(255,255,255,1)', 'rgba(255,255,255,0.12)') : glowTexture();
+  const m = new THREE.SpriteMaterial({ map: tex, color: new THREE.Color(color).multiplyScalar(Q.crisp ? intensity * 0.8 : intensity), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true });
   const s = new THREE.Sprite(m);
-  s.scale.setScalar(scale);
+  s.scale.setScalar(Q.crisp ? scale * 0.7 : scale);
   return s;
 }
 
@@ -274,21 +276,31 @@ export function rng(seed = 1): () => number {
 
 /** Text label as a sprite (canvas texture). */
 export function textSprite(text: string, color = '#cfe6ff', size = 1, font = '500 44px system-ui, sans-serif'): THREE.Sprite {
+  // Crisp look: 2× (Ultra 3×) resolution canvas, no glow blur, mipmapped + anisotropic.
+  const k = Q.crisp ? (Q.tier === 'ultra' ? 3 : 2) : 1;
+  const f = k === 1 ? font : font.replace(/(\d+)px/, (_, n) => `${Number(n) * k}px`);
   const c = document.createElement('canvas');
   const g = c.getContext('2d')!;
-  g.font = font;
-  const w = Math.ceil(g.measureText(text).width) + 24;
+  g.font = f;
+  const w = Math.ceil(g.measureText(text).width) + 24 * k;
   c.width = w;
-  c.height = 64;
-  g.font = font;
+  c.height = 64 * k;
+  g.font = f;
   g.fillStyle = color;
   g.textBaseline = 'middle';
-  g.shadowColor = color;
-  g.shadowBlur = 8;
-  g.fillText(text, 12, 34);
+  if (k === 1) {
+    g.shadowColor = color;
+    g.shadowBlur = 8;
+  } else {
+    g.lineWidth = 3 * k;
+    g.strokeStyle = 'rgba(0,0,0,0.65)';
+    g.strokeText(text, 12 * k, 34 * k);
+  }
+  g.fillText(text, 12 * k, 34 * k);
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = Q.settings.aniso;
   const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthWrite: false }));
-  s.scale.set((size * w) / 64, size, 1);
+  s.scale.set((size * w) / (64 * k), size, 1);
   return s;
 }

@@ -42,3 +42,4 @@
 - v2 grade pass only runs during warps or when a Cinematic grade effect is on (v1 ran a chromatic radial blur every frame — main fuzz source).
 - v2 stars: catalogue approximation (66 real bright stars + magnitude-distributed fill, B−V colours) drawn as analytically antialiased point discs; Points kept instead of instanced quads because the disc is pixel-exact either way and v1 call sites keep their uniforms.
 - v2 keys: O = Graphics panel, C = Crisp/Cinematic (G stays Great Silence).
+- v2 Earth geography: real Natural Earth 1:50m land mask (public domain, via world-atlas topojson) rasterised offline by scripts/gen-landmask.py to a 2048×1024 RLE string (28 KB) — no runtime network, no new runtime dependency.
