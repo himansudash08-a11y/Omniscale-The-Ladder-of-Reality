@@ -4,6 +4,7 @@
 
 - **Wing A, the 11 dimensions:** line-world, Flatland, 3D, spacetime, Kaluza–Klein, Calabi–Yau, branching histories, a landscape of universes, phase space, a space of laws and M-theory branes, plus a 4D-rotation viewer.
 - **Wing B, Kardashev:** humanity at 0.73, then Types I–VII and the Great Silence.
+- **The Observatory (v2):** the real Solar System, with 8 planets, 22 moons, dwarf planets, belts, comets and spacecraft on real orbits, plus the **Future Engine**, a deep-time timeline from 4.6 billion years ago to 10¹¹⁰ years with tagged events and branching futures.
 
 It also has an automatic, looping 4.8-minute Grand Tour with a generative soundtrack. Everything is tagged REAL, MODEL or SPECULATIVE.
 
@@ -19,7 +20,7 @@ Then open the printed URL (usually http://localhost:5173).
 
 - Production build: `npm run build && npm run preview`.
 - Low-quality mode: add `?test=1`, for example http://localhost:5173/?test=1#/hub.
-- Tests: `npm test` (76 tests). Shader compilation checks need `glslangValidator`.
+- Tests: `npm test` (about 180 tests). Shader compilation checks need `glslangValidator`.
 
 ## What to try first
 
@@ -29,6 +30,9 @@ Then open the printed URL (usually http://localhost:5173).
 4. **Wing B, Type II (`#/b/2`):** slide the swarm coverage from 10⁻⁶ to 100% and watch the watts and the K-gauge climb to 2.06.
 5. **Wing B, Type III (`#/b/3`):** harvest the galaxy, then toggle **Infrared view** to see the waste heat. Then press `G` for the Great Silence spectrum.
 6. **Press `I` anywhere** for "What is actually true?".
+7. **The Observatory (`S` from the hub, `#/sol`):** click Saturn, then press `.` a few times and watch its moons run. Press `L` on Earth to stand on the surface.
+8. **Future Engine:** press `K` repeatedly to step through events, or set the rate to *log sweep* and press play. Press `U` to choose a future (A–F), the Earth's fate and the cosmic fate.
+9. **Graphics:** press `O` for the Graphics report (FPS, draw calls, tier) and `C` to compare Crisp with Cinematic.
 
 ## Where things are
 

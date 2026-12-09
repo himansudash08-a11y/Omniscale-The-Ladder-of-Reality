@@ -27,7 +27,7 @@ npm test           # vitest
 | Key | Action |
 |---|---|
 | `H` | Hub |
-| `A` / `B` | Enter Wing A / B (from the hub) |
+| `A` / `B` / `S` | Enter Wing A / Wing B / the Observatory (from the hub) |
 | `←` `→` | Previous / next level (skip during the tour) |
 | `1`–`9`, `0`, `-` | Jump to levels 1–11 |
 | `V` | 4D rotation viewer |
@@ -38,6 +38,9 @@ npm test           # vitest
 | `W` `A` `S` `D`, `Q` `E`, `Shift` | Fly, down/up, faster |
 | `Space`, `[` `]` | Play/pause time (or the tour), slower/faster |
 | `I`, `P`, `M`, `?` | Truth panel, collapse panel, mute music, help |
+| `O`, `C` | Graphics panel (quality tier, report), Crisp ↔ Cinematic look |
+
+**In the Observatory (`#/sol`):** click a body or its label to fly there · drag to orbit, wheel to zoom · `F` follow · `X` free-fly (`WASD` `QE`, `Shift`) · `L` land on the surface · `Space` play/pause time · `,` `.` slower/faster · `R` reverse time · `J` `K` previous/next event · `N` back to now · `U` the futures tree. Drag the timeline bar to scrub deep time; click a tick for that event's card.
 
 ## Architecture
 
@@ -65,9 +68,14 @@ Each level is a module `{ create(ctx) → { scene, update, dispose, scaleExp, to
 - `tests/orbits.test.ts`: periods agree with Kepler III (GM☉) to within 0.5%, longitude periodicity, inclined circle radius, J2000 dates.
 - `tests/route.test.ts`: hash round-trips, including encoded characters, and every level key maps to a route and back.
 - `tests/levels.test.ts`: every level is instantiated in Node with DOM stubs and runs several update and tour-camera frames, and **every ShaderMaterial is compiled with `glslangValidator`** using three.js-equivalent GLSL ES 3.00 prefixes. The shader step is skipped if glslang is not installed (`apt install glslang-tools`). A negative test proves the compiler check really rejects broken GLSL.
+- `tests/kepler.test.ts`: Kepler's equation solver against high-eccentricity cases and its residual, period ↔ semi-major axis, J2000 planet positions and distances, the Moon's distance range, comet perihelia (Halley 1986, 2061).
+- `tests/bodies.test.ts`, `tests/rings-craft.test.ts`: surface gravity, escape velocity, density, solar days, pole tilts against the IAU poles; Saturn's ring boundaries; Voyager/New Horizons/Parker distances at real encounter dates.
+- `tests/deeptime.test.ts`: the Sun's luminosity/radius track (Gough 1981 near now; red-giant tip; white-dwarf cooling), orbit expansion from mass loss, habitable-zone edges, Moon recession and day length, Gliese 710, Andromeda, log-timeline round-trips.
+- `tests/timectl.test.ts`, `tests/scale.test.ts`, `tests/camera.test.ts`: time rates and sweep, Observatory URL state round-trip, info-card values, explorer-scale mapping is monotonic and exact at 1 AU, fly-to distance profile.
+- `tests/quality.test.ts`, `tests/stars.test.ts`, `tests/landmask.test.ts`, `tests/sol-shaders.test.ts`: tier detection and pixel ratio, B−V → temperature → colour and the magnitude law, the Natural Earth land fraction (29%), and glslang compilation of every Observatory shader.
 - `tests/tour.test.ts`: the tour lasts 4–5 minutes, visits every level and points only at real levels.
 
-No browser or screenshot automation was used (it was not available in the build environment). Visual tuning was therefore done by reasoning, not by looking at frames.
+No browser or screenshot automation was used (v1 and v2) (it was not available in the build environment). Visual tuning was therefore done by reasoning, not by looking at frames.
 
 ## Every approximation
 
@@ -100,6 +108,28 @@ No browser or screenshot automation was used (it was not available in the build 
 - **B3:** the galaxy is procedural (two-armed log spiral, pitch 13°, 1 unit = 1,000 ly). About 140,000 sample stars stand in for about 2 × 10¹¹. Luminosity is taken as 2.5 × 10¹⁰ L☉. Harvesting spreads by distance from the Sun. Expansion time = D/v + (D/10 ly)·pause, which ignores galactic rotation and stellar motion.
 - **B4–B7** are illustrative. B5's limit uses about 1.5 × 10⁵³ kg of ordinary matter × c² ÷ 13.8 Gyr. B7 is a symbolic fractal.
 - **Great Silence:** the shell radiates the full stellar luminosity as a single blackbody, T = (L/4πR²σ)^¼. Spectra are normalised so that equal luminosity gives an equal λF_λ peak height. WISE band centres are 3.4, 4.6, 12 and 22 µm.
+
+### Observatory (Solar System) — v2
+- Planets: JPL Keplerian elements with linear rates (Standish, valid 1800–2050; outside ±5,000 years the rates are frozen and orbital phases are illustrative). Kepler's equation solved by Newton iteration to 1e-12.
+- The Moon: truncated Meeus series (≈10 arcmin). Other moons: circular mean orbits in their parent's equatorial plane, with the real period, distance and inclination; Triton's retrograde orbit kept.
+- Dwarf planets and Sedna: osculating elements at a single epoch, no perturbations.
+- Orientation: IAU 2015 pole RA/Dec and prime meridian W0 + Ẇ·d; precession ignored.
+- Asteroid and Kuiper belts: synthetic populations sampled from real distributions (Kirkwood gaps, Hildas, Trojans, plutinos, classical and scattered disk), not real catalogued objects. The Oort cloud overview is schematic (2,000–100,000 AU shell).
+- Comets: real osculating elements; tail length ∝ 1/r² and coma brightness are illustrative.
+- Spacecraft: interpolation between real encounter dates and distances, then the published escape direction and speed. Not a navigation ephemeris.
+- Explorer scale: distances → AU·√(r/AU), radii → 46,860·√R km (Sun ∝ √R), moons' distances compressed with h(x). True scale is 1:1.
+- Surfaces: procedural textures baked on the GPU with real large-scale features where known (Natural Earth 1:50m coastlines, Great Red Spot position, Mars polar caps). Not spacecraft imagery.
+- Atmospheres: single-scattering Rayleigh + Mie with each planet's scale heights, 20×5 samples.
+- Eclipses and ring shadows: analytic sphere/disc overlap in the shader, not shadow maps.
+- Aurorae: ovals at 67° geomagnetic latitude around the IGRF-13 pole; brightness cycle illustrative.
+
+### Future Engine — v2
+- Sun: piecewise track through published models (Gough 1981 for the main sequence; Sackmann 1993 and Schröder & Smith 2008 for the giant phases); white-dwarf cooling as a power law (Mestel). Timings are ±a few hundred Myr.
+- Orbits expand as M☉ falls (a ∝ 1/M); Earth's engulfment is a user choice because the literature is split.
+- Moon recession: 3.83 cm/yr today, a power law forward and calibrated anchors backward (tidal rhythmites). Day length from angular-momentum conservation.
+- Gliese 710: closest approach ~1.29 Myr from now at ~10,700 AU (Gaia DR3).
+- Andromeda: shown as a ~50% probability event (Sawala et al. 2025).
+- Cosmic fates, proton decay, black-hole evaporation and all civilisation branches: SPECULATIVE, with the definition used on each card.
 
 ### Tour and audio
 - Narration is on-screen text only. The music is generated live, and browsers start audio only after the first click or key press; the tour itself needs no input.
