@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import type { LevelDef } from '../../core/types';
 import { NOISE } from '../../core/glsl';
-import { DEFINES, Earth, makeSun, orbitLine, rng, starfield, textSprite } from '../../scenes/common';
+import { DEFINES, Earth, makeSun, orbitLine, planetMaterial, rng, starfield, textSprite } from '../../scenes/common';
 import { kardashevK, swarmPower, fmtW, shkadovAccel, AU, LY } from '../../physics/kardashev';
 import { kGauge } from './ui';
 
@@ -102,6 +102,12 @@ export const B2: LevelDef = {
     const beamGeo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]);
     const beam = new THREE.Line(beamGeo, new THREE.LineBasicMaterial({ color: new THREE.Color(3, 2, 0.8) }));
     scene.add(beam);
+    // Mercury: the classic quarry for a swarm (mined away during the time-lapse)
+    const mercury = new THREE.Mesh(new THREE.SphereGeometry(0.8, 48, 24), planetMaterial(0x8c8580, 0x4a4540, false, new THREE.Vector3()));
+    const mLbl = textSprite('MERCURY · quarry', '#d8c8b0', 0.8);
+    mLbl.position.y = 1.4;
+    mercury.add(mLbl);
+    scene.add(mercury, orbitLine(10.5, 0x998877, 0.2));
     // star-lifting plume
     const plumeU = { uTime: { value: 0 } };
     const plumeGeo = new THREE.CylinderGeometry(3.2, 0.5, 34, 48, 40, true);
@@ -162,20 +168,45 @@ export const B2: LevelDef = {
     let showShk = ctx.params.shk !== '0';
     ctx.hud.toggle('Star-lifting plume', showLift, (v) => { showLift = v; ctx.setParam('lift', v ? null : 0); });
     ctx.hud.toggle('Shkadov thruster', showShk, (v) => { showShk = v; ctx.setParam('shk', v ? null : 0); });
+    ctx.hud.section('Dyson swarm builder (time-lapse)');
+    let building = false;
+    let year = 0;
+    let td = 12;
+    const yr = ctx.hud.readout('Construction year', 'big');
+    const mined = ctx.hud.readout('Mercury mined');
+    ctx.hud.slider('Factory doubling time', { min: 4, max: 40, step: 1, value: td, fmt: (v) => v + ' yr' }, (v) => (td = v));
+    const bBtn = ctx.hud.button('▶ Build over centuries', () => {
+      building = !building;
+      if (building && Math.pow(10, lf) >= 0.999) year = 0;
+      if (building && year === 0) lf = -9;
+      bBtn.textContent = building ? '❚❚ Pause construction' : '▶ Build over centuries';
+    });
+    ctx.hud.note('Self-replicating factories on Mercury double the swarm every few years: from one collector to a full swarm in a few centuries, at the cost of most of a planet.');
     const a = shkadovAccel(0.5);
     const tG = 3.156e16;
     ctx.hud.note(`Shkadov (mirror reflecting half the light): a = ${a.toExponential(2)} m/s² → after 1 Gyr Δv ≈ ${(a * tG / 1000).toFixed(0)} km/s, distance ≈ ${((0.5 * a * tG * tG) / LY).toFixed(0)} ly.`);
     ctx.camera.position.set(30, 16, 46);
     ctx.controls.target.set(0, 2, 0);
     const N1 = N;
-    void covS;
 
     return {
       scene,
       usesTime: true,
       bloom: { strength: 1.2, radius: 0.6, threshold: 0.75 },
       update(dt, t) {
+        if (building) {
+          year += dt * td; // one doubling per real second
+          lf = Math.min(0, -9 + (year / td) * Math.log10(2));
+          covS.set(lf);
+          if (lf >= 0) { building = false; bBtn.textContent = '▶ Build over centuries'; }
+        }
         const f = Math.pow(10, lf);
+        const usedM = Math.min(0.95, (f * 4 * Math.PI * AU * AU) / 3.3e23);
+        mercury.scale.setScalar(Math.cbrt(1 - usedM));
+        const mL = ((252.25 + (360 * ctx.time.days) / 87.969) * Math.PI) / 180;
+        mercury.position.set(Math.cos(mL) * 10.5, 0, -Math.sin(mL) * 10.5);
+        yr.set(year > 0 ? `+${year.toFixed(0)} years` : '—');
+        mined.set(`${(usedM * 100).toFixed(usedM < 0.01 ? 4 : 1)}%`);
         swarm.count = Math.max(1, Math.min(N1, Math.ceil(f * N1)));
         swU.uTime.value = t;
         flowU.uTime.value = t;

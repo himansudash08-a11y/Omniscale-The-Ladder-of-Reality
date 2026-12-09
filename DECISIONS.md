@@ -29,3 +29,4 @@
 - Soundtrack is fully generative WebAudio (procedural reverb IR, detuned pads per wing mood, pentatonic arp with feedback delay, sub drone, transition whooshes). Browsers block audio before a gesture, so the tour runs silently until the first click/key; M mutes.
 - Standish J2000 mean semi-major axes replace osculating values (Saturn was 0.7% off Kepler III; caught by test).
 - Pixel ratio capped at 1.5 (1.25 on mobile) plus adaptive resolution (drops 0.2 when avg frame > 22 ms over 90 frames, recovers when < 17 ms) since frame rate can't be measured in this environment.
+- Stretch (a): swarm builder = exponential self-replication (f = 1e-9·2^(t/T_d)), one doubling per real second; Mercury shrinks by cbrt(1 − mass used) at 1 kg/m².
