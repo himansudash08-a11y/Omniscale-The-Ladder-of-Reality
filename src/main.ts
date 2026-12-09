@@ -6,6 +6,7 @@ import { TRUTH } from './content/truth';
 import { Q } from './core/quality';
 import { TourPlayer } from './core/tour';
 import { Music } from './core/audio';
+import { GfxPanel } from './core/gfx';
 
 const hud = new Hud(document.getElementById('hud')!);
 hud.truthHtml = TRUTH;
@@ -17,6 +18,15 @@ try {
   throw e;
 }
 engine.siblings = siblingsOf;
+const gfx = new GfxPanel(engine, document.getElementById('hud')!);
+{
+  const b = document.createElement('button');
+  b.className = 'btn';
+  b.textContent = '⚙ Graphics';
+  b.title = 'Graphics report and quality (O) · Crisp/Cinematic (C)';
+  b.onclick = () => gfx.toggle();
+  document.querySelector('.h-btns')?.append(b);
+}
 const tour = new TourPlayer(engine, hud, findLevel);
 const music = new Music();
 engine.onFrame = (dt) => tour.frame(dt);
@@ -98,6 +108,8 @@ addEventListener('keydown', (e) => {
   if (k === '?' || k === '/') return hud.toggleHelp();
   if (lk === 'i') return hud.toggleTruth();
   if (lk === 'p') return hud.togglePanel();
+  if (lk === 'o') return gfx.toggle();
+  if (lk === 'c' && !tour.active) { gfx.setLook(Q.look === 'crisp' ? 'cinematic' : 'crisp'); hud.toast('Look: ' + Q.look); return; }
   if (lk === 'h') return navigate('hub');
   if (lk === 't') return navigate('tour');
   if (lk === 'v') return navigate('a4d');
@@ -158,4 +170,4 @@ applyRoute();
 engine.start();
 if (Q.test) hud.toast('Test mode: low quality');
 else if (!location.hash || location.hash === '#/hub') setTimeout(() => hud.toast('Press ? for keyboard help · T for the Grand Tour'), 1500);
-(window as any).omniscale = { engine, navigate, tour, music };
+(window as any).omniscale = { engine, navigate, tour, music, gfx };

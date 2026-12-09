@@ -327,6 +327,7 @@ const HELP_HTML = `
 <h3>Time &amp; panels</h3>
 <p><kbd>Space</kbd> play / pause · <kbd>[</kbd> <kbd>]</kbd> slower / faster</p>
 <p><kbd>I</kbd> What is actually true? · <kbd>P</kbd> collapse panel · <kbd>M</kbd> mute music · <kbd>?</kbd> this help</p>
+<p><kbd>O</kbd> Graphics report and quality tier · <kbd>C</kbd> Crisp / Cinematic look · <kbd>S</kbd> from the hub: Solar System and Future Engine</p>
 </div>
 </div>
 <p class="dim">Tags: <span class="tag tag-real">REAL</span> established physics · <span class="tag tag-model">MODEL</span> simplified / toy model of real theory · <span class="tag tag-speculative">SPECULATIVE</span> hypothesis or popular science. Append <code>?test=1</code> to the URL for low-quality mode.</p>

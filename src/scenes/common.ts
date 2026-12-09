@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { NOISE } from '../core/glsl';
+import { crispSky } from '../render/stars';
 import { Q } from '../core/quality';
 
 export const DEFINES = () => ({ OCTAVES: Q.octaves });
@@ -29,6 +30,8 @@ export function glowSprite(color: THREE.ColorRepresentation, scale: number, inte
 
 /** Background starfield with a Milky-Way band, per-star colour temperature and twinkle. */
 export function starfield(count = Q.stars, radius = 6000, seed = 1): THREE.Points {
+  // v2 Crisp look: catalogue-based sharp discs + Milky Way band (same uniforms, same return type)
+  if (Q.crisp) return crispSky({ count: Math.floor(count), radius, seed, frame: 'free' });
   const pos = new Float32Array(count * 3);
   const col = new Float32Array(count * 3);
   const size = new Float32Array(count);

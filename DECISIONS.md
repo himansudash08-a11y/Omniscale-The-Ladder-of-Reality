@@ -34,3 +34,11 @@
 - Stretch (c): touch = OrbitControls gestures + on-screen pad (prev/next, hub, tour, help, hold-to-fly via Engine.setKey) shown only for (pointer: coarse); panel starts collapsed under 820 px.
 - Published the production build as a private claude.ai artifact so the result can be viewed without cloning (repo has no remote).
 - v2 work happens on branch `omniscale-v2`; `main` stays the v1 release.
+- v2 quality ladder Low/Medium/High/Ultra auto-detected from GPU string, cores and mobile; persisted in localStorage, `?q=` overrides; a tier change reloads the page so buffers/textures rebuild cleanly.
+- v2 pixel ratio = min(devicePixelRatio, 2) on High/Ultra (1.5 Medium, 1 Low); adaptive resolution may only drop to 60% of that, never below 0.75.
+- v2 antialiasing: MSAA (4× / 8× Ultra) on the composer's half-float HDR target; canvas antialias off since the composer never draws to it directly.
+- v2 depth: three r170 `reverseDepthBuffer` + float32 depth texture on the composer target (falls back to 24-bit if EXT_clip_control is missing); chosen over log depth because it needs no custom-shader changes.
+- v2 look: Crisp (default) clamps bloom to strength ≤0.4, threshold ≥0.95 and disables the grade pass; Cinematic restores each v1 level's own bloom. Vignette, grain, chroma are separate toggles, all off by default.
+- v2 grade pass only runs during warps or when a Cinematic grade effect is on (v1 ran a chromatic radial blur every frame — main fuzz source).
+- v2 stars: catalogue approximation (66 real bright stars + magnitude-distributed fill, B−V colours) drawn as analytically antialiased point discs; Points kept instead of instanced quads because the disc is pixel-exact either way and v1 call sites keep their uniforms.
+- v2 keys: O = Graphics panel, C = Crisp/Cinematic (G stays Great Silence).

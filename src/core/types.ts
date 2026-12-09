@@ -4,7 +4,7 @@ import type { Hud } from './hud';
 import type { Quality } from './quality';
 
 export type Tag = 'REAL' | 'MODEL' | 'SPECULATIVE';
-export type Wing = 'hub' | 'a' | 'b' | 'tour';
+export type Wing = 'hub' | 'a' | 'b' | 's' | 'tour';
 
 export interface TimeState {
   days: number; // days since J2000
@@ -34,6 +34,8 @@ export interface LevelInstance {
   usesTime?: boolean;
   bloom?: { strength: number; radius: number; threshold: number };
   exposure?: number;
+  /** The level drives the camera itself: the engine skips OrbitControls and WASD fly keys. */
+  ownsCamera?: boolean;
   /** Called by the tour to animate the camera in a level-appropriate way (0..1 progress). */
   tourCamera?(p: number): void;
 }
