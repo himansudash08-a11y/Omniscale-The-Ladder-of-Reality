@@ -12,3 +12,9 @@
 - Earth spin uses the GMST formula 280.46° + 360.9856474°·d; axial tilt is fixed in the inertial frame so seasons are emergent and correct. Other planets' pole directions are simplified to the same tilt axis.
 - Transition = single full-screen shader pass (swirl + radial zoom blur + chromatic split + streaks) that also does the vignette/grain grade, so the always-on cost is one pass. Disabled in ?test=1 (instant cuts).
 - Unbuilt levels use a placeholder so every commit is runnable.
+- A4 worldlines are tube meshes whose geometry is computed in the vertex shader from (phase, ω, k), so the time-axis slider (years ↔ light units) costs no CPU rebuild; light-cone slope uses the real c for the chosen axis scale (nearly flat on a 1-year scale, which is the honest picture).
+- A6 Calabi–Yau: precompute complex (z1, z2) per vertex as attributes; the vertex shader does the C² phase rotation + projection angle α, normals from screen-space derivatives.
+- A8 uses explicit toy scalings L ∝ G⁴α⁻², T ∝ L^¼, lifetime ∝ 1/L, structure ∝ 1/(1+(Λ/300)²); labelled MODEL in-panel and in README.
+- A9 phase space = real effective Kepler Hamiltonian H(r,p)=p²/2+L²/2r²−1/r with leapfrog (symplectic) flow; framed as a 2D slice of 6N-D phase space.
+- A10 uses the Bronstein/Okun c–G–ħ cube as a real backbone; the "space of all laws", landscape and swampland around it are tagged SPECULATIVE.
+- 4D viewer is an extra pill "4D" in Wing A nav (key V), tagged REAL with a note that it's exact maths, not a claim about physical space.

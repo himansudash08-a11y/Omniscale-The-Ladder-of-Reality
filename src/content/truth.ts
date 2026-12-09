@@ -7,7 +7,20 @@ export const TRUTH: Record<string, string> = {
 <tr><td><span class="tag tag-speculative">SPECULATIVE</span></td><td>Popular-science framings and hypotheses: “the 7th dimension is branching timelines”, Kardashev Types IV–VII, the multiverse. These are ideas to think with, not findings.</td></tr>
 </table>
 <p>Each wing has its own “What is actually true?” page with specifics.</p>`,
-  a: '',
+  a: `<h2>Wing A · What is actually true?</h2>
+<p>“The 11 dimensions” is a popular framing. Here is how each rung maps onto real science:</p>
+<table>
+<tr><th>Level</th><th>Status</th><th>What physicists actually say</th></tr>
+<tr><td>1–2 · Line-world, Flatland</td><td><span class="tag tag-model">MODEL</span></td><td>Thought experiments (Abbott, 1884) for building intuition about dimension. No such worlds are known.</td></tr>
+<tr><td>3 · Space</td><td><span class="tag tag-real">REAL</span></td><td>We observe three large spatial dimensions. Inverse-square gravity is tested from ~50 µm to Solar-System scales.</td></tr>
+<tr><td>4 · Time</td><td><span class="tag tag-real">REAL</span></td><td>Special and general relativity unify space and time into 4D spacetime; tested to extreme precision (GPS, gravitational waves). The “block universe” is an interpretation, not a result.</td></tr>
+<tr><td>5 · Kaluza–Klein</td><td><span class="tag tag-model">MODEL</span></td><td>A genuine 1920s theory linking gravity and electromagnetism. The simplest version fails; no extra dimension has been detected at the LHC or in short-range gravity tests.</td></tr>
+<tr><td>6 · Calabi–Yau</td><td><span class="tag tag-model">MODEL</span></td><td>Superstring theory needs 10 dimensions; Calabi–Yau spaces are the standard way to hide six. Mathematically real, physically untested.</td></tr>
+<tr><td>7–10 · Branches, landscape, phase space, space of laws</td><td><span class="tag tag-speculative">SPECULATIVE</span> / <span class="tag tag-model">MODEL</span></td><td>These are <b>not</b> extra spatial dimensions in string or M-theory. “7th = branching timelines … 10th = all possibilities” comes from popular media. Phase space is real mechanics but an abstract space of states, not a direction you could travel.</td></tr>
+<tr><td>11 · M-theory</td><td><span class="tag tag-model">MODEL</span> / <span class="tag tag-speculative">SPECULATIVE</span></td><td>M-theory lives in 11 dimensions (10 space + time). It is incomplete and has no experimental confirmation. Brane-collision cosmology is a speculative alternative to inflation.</td></tr>
+<tr><td>4D viewer</td><td><span class="tag tag-real">REAL</span></td><td>Exact geometry of 4D Euclidean space. In string theory the extra dimensions are tiny and curled up, not a large 4th direction you could rotate in.</td></tr>
+</table>
+<p class="dim">Key point: in physics, the 11 dimensions of M-theory are 10 spatial + 1 time, with 7 of them compactified. They are not a ladder of increasingly abstract “realities”.</p>`,
   b: '',
   tour: '',
 };
