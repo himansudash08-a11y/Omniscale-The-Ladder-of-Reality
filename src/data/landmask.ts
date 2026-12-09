@@ -13,10 +13,10 @@ function b64bytes(s: string): Uint8Array {
   return new Uint8Array((globalThis as any).Buffer.from(s, 'base64'));
 }
 
-let cache: Uint8Array | null = null;
+let cache: Uint8Array<ArrayBuffer> | null = null;
 
 /** Decode the Natural Earth land mask: W×H bytes, 255 = land, row 0 = 90°N, column 0 = 180°W. */
-export function landMask(): Uint8Array {
+export function landMask(): Uint8Array<ArrayBuffer> {
   if (cache) return cache;
   const bytes = b64bytes(LAND_RLE);
   const out = new Uint8Array(LAND_W * LAND_H);

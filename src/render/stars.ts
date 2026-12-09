@@ -177,7 +177,18 @@ export function crispSky(o: SkyOpts = {}): THREE.Points {
   g.setAttribute('color', new THREE.BufferAttribute(col, 3));
   g.setAttribute('radius', new THREE.BufferAttribute(rad, 1));
   const uniforms = { uTime: { value: 0 }, uPR: { value: Q.pixelRatio }, uBright: { value: 1 } };
-  const m = new THREE.ShaderMaterial({
+  const m = crispStarMaterial(uniforms);
+  const pts = new THREE.Points(g, m);
+  pts.frustumCulled = false;
+  pts.renderOrder = -10;
+  pts.name = 'crispSky';
+  if (o.milkyWay !== false) pts.add(milkyWay(radius * 0.995, uniforms.uBright, o.frame ?? 'ecliptic'));
+  return pts;
+}
+
+/** Shared crisp-disc star shader (attributes: position, color, radius). */
+export function crispStarMaterial(uniforms: { uTime: { value: number }; uPR: { value: number }; uBright: { value: number } }): THREE.ShaderMaterial {
+  return new THREE.ShaderMaterial({
     uniforms,
     vertexShader: /* glsl */ `attribute float radius; attribute vec3 color; varying vec3 vC; varying float vR; varying float vS;
       uniform float uPR; uniform float uBright;
@@ -201,12 +212,6 @@ export function crispSky(o: SkyOpts = {}): THREE.Points {
     depthWrite: false,
     blending: THREE.AdditiveBlending,
   });
-  const pts = new THREE.Points(g, m);
-  pts.frustumCulled = false;
-  pts.renderOrder = -10;
-  pts.name = 'crispSky';
-  if (o.milkyWay !== false) pts.add(milkyWay(radius * 0.995, uniforms.uBright, o.frame ?? 'ecliptic'));
-  return pts;
 }
 
 /** Milky Way band on a back-faced sphere: galactic latitude falloff, bulge towards Sagittarius, dust rift. */

@@ -332,7 +332,7 @@ const BAKE_VERT = /* glsl */ `varying vec2 vUv; void main(){ vUv = uv; gl_Positi
 let landTex: THREE.DataTexture | null = null;
 function landTexture(): THREE.DataTexture {
   if (landTex) return landTex;
-  landTex = new THREE.DataTexture(landMask(), LAND_W, LAND_H, THREE.RedFormat, THREE.UnsignedByteType);
+  landTex = new THREE.DataTexture(landMask() as Uint8Array<ArrayBuffer>, LAND_W, LAND_H, THREE.RedFormat, THREE.UnsignedByteType);
   landTex.wrapS = THREE.RepeatWrapping;
   landTex.magFilter = THREE.LinearFilter;
   landTex.minFilter = THREE.LinearFilter;
