@@ -31,3 +31,4 @@
 - Pixel ratio capped at 1.5 (1.25 on mobile) plus adaptive resolution (drops 0.2 when avg frame > 22 ms over 90 frames, recovers when < 17 ms) since frame rate can't be measured in this environment.
 - Stretch (a): swarm builder = exponential self-replication (f = 1e-9·2^(t/T_d)), one doubling per real second; Mercury shrinks by cbrt(1 − mass used) at 1 kg/m².
 - Stretch (b): compare mode = two Earths in one scene (reference Earth with our constants vs modified), not a split viewport, to keep the single-composer engine simple.
+- Stretch (c): touch = OrbitControls gestures + on-screen pad (prev/next, hub, tour, help, hold-to-fly via Engine.setKey) shown only for (pointer: coarse); panel starts collapsed under 820 px.

@@ -119,6 +119,41 @@ addEventListener('keydown', (e) => {
   }
 });
 
+// ---- touch controls (stretch c) ----
+const coarse = typeof matchMedia !== 'undefined' && matchMedia('(pointer: coarse)').matches;
+if (coarse) {
+  const pad = document.createElement('div');
+  pad.className = 'touchpad';
+  const step = (d: number) => {
+    if (tour.active) return tour.skip(d);
+    const cur = engine.current?.def ?? HUB;
+    const sibs = siblingsOf(cur);
+    if (!sibs.length) return navigate(d > 0 ? WING_B[0].key : WING_A[0].key);
+    const i = sibs.findIndex((x) => x.key === cur.key);
+    navigate(sibs[(i + d + sibs.length) % sibs.length].key);
+  };
+  const mk = (label: string, fn?: () => void, key?: string) => {
+    const b = document.createElement('button');
+    b.className = 'btn tp';
+    b.textContent = label;
+    if (fn) b.onclick = (e) => { e.stopPropagation(); fn(); };
+    if (key) {
+      b.addEventListener('pointerdown', (e) => { e.preventDefault(); engine.setKey(key, true); });
+      for (const ev of ['pointerup', 'pointerleave', 'pointercancel']) b.addEventListener(ev, () => engine.setKey(key, false));
+    }
+    pad.append(b);
+  };
+  mk('◀', () => step(-1));
+  mk('⌂', () => navigate('hub'));
+  mk('▲', undefined, 'w');
+  mk('▼', undefined, 's');
+  mk('▶︎ Tour', () => navigate('tour'));
+  mk('?', () => hud.toggleHelp());
+  mk('▶', () => step(1));
+  document.getElementById('hud')!.append(pad);
+  if (innerWidth < 820) hud.togglePanel();
+}
+
 applyRoute();
 engine.start();
 if (Q.test) hud.toast('Test mode: low quality');

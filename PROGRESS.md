@@ -6,4 +6,4 @@
 - [x] 3. Wing B — Kardashev I–VII + gauge + Great Silence
 - [x] 4. Grand Tour + audio + free explore help
 - [x] 5. Tests, README, SUMMARY, demo script
-- [ ] Stretch: Dyson builder / compare universes / touch
+- [x] Stretch: (a) Dyson builder time-lapse (B2) · (b) compare universes (A8) · (c) touch pad + OrbitControls touch

@@ -160,3 +160,8 @@ body.touring .h-tourbar { display: block; }
 .h-tourbar span { position: absolute; left: 50%; bottom: 7px; transform: translateX(-50%); font-size: 10px; letter-spacing: 0.2em; color: var(--dim); text-transform: uppercase; white-space: nowrap; }
 body.touring .h-crumb::before { content: '▶ GRAND TOUR · '; color: #fff; }
 body.touring .h-btns .btn:not(:first-child):not(:nth-child(2)) { display: none; }
+
+.touchpad { position: absolute; left: 50%; bottom: 112px; transform: translateX(-50%); display: flex; gap: 6px; z-index: 5; }
+.touchpad .tp { min-width: 44px; min-height: 40px; font-size: 15px; background: rgba(8, 12, 22, 0.7); backdrop-filter: blur(8px); touch-action: none; user-select: none; -webkit-user-select: none; }
+body.touring .touchpad .tp:nth-child(3), body.touring .touchpad .tp:nth-child(4) { display: none; }
+@media (max-width: 820px) { .touchpad { bottom: auto; top: 118px; } }

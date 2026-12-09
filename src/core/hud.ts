@@ -321,6 +321,7 @@ const HELP_HTML = `
 <div>
 <h3>Camera (free explore)</h3>
 <p>Drag: orbit · Right-drag / two fingers: pan · Wheel / pinch: zoom</p>
+<p>Touch: on-screen pad for ◀ ▶ levels, ⌂ hub, hold ▲ ▼ to fly.</p>
 <p><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> fly · <kbd>Q</kbd>/<kbd>E</kbd> down / up · <kbd>Shift</kbd> faster</p>
 <p>(Inside a wing, A/D fly; use the arrows to change level.)</p>
 <h3>Time &amp; panels</h3>

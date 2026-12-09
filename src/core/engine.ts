@@ -130,6 +130,12 @@ export class Engine {
     this.resize();
   }
 
+  /** Virtual key state for on-screen touch controls. */
+  setKey(k: string, down: boolean): void {
+    if (down) this.keys.add(k);
+    else this.keys.delete(k);
+  }
+
   resize(): void {
     const w = innerWidth;
     const h = innerHeight;
