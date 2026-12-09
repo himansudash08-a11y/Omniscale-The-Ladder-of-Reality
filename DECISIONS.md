@@ -32,3 +32,4 @@
 - Stretch (a): swarm builder = exponential self-replication (f = 1e-9·2^(t/T_d)), one doubling per real second; Mercury shrinks by cbrt(1 − mass used) at 1 kg/m².
 - Stretch (b): compare mode = two Earths in one scene (reference Earth with our constants vs modified), not a split viewport, to keep the single-composer engine simple.
 - Stretch (c): touch = OrbitControls gestures + on-screen pad (prev/next, hub, tour, help, hold-to-fly via Engine.setKey) shown only for (pointer: coarse); panel starts collapsed under 820 px.
+- Published the production build as a private claude.ai artifact so the result can be viewed without cloning (repo has no remote).
