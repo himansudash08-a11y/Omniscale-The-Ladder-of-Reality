@@ -64,6 +64,8 @@ export class Hud {
   private truth = el('div', 'overlay glass h-truth');
   private hubLayer = el('div', 'h-hub');
   private toastEl = el('div', 'h-toast');
+  private tourBar = el('div', 'h-tourbar', '<i></i><span>GRAND TOUR · click anywhere to explore freely · ← → skip · Esc exit</span>');
+  private lastCaption = '';
   private toastTimer = 0;
   onTime: ((days: number) => void) | null = null;
   onPlay: (() => void) | null = null;
@@ -130,7 +132,7 @@ export class Hud {
       if ((e.target as HTMLElement).classList.contains('x')) this.toggleTruth(false);
     };
 
-    root.append(top, this.panel, ruler, this.nav, this.timeBar, this.caption, this.hubLayer, this.help, this.truth, this.toastEl);
+    root.append(top, this.panel, ruler, this.nav, this.timeBar, this.caption, this.hubLayer, this.help, this.truth, this.toastEl, this.tourBar);
   }
 
   private btn(label: string, fn: () => void, key?: string): HTMLButtonElement {
@@ -264,7 +266,9 @@ export class Hud {
 
   // ---- overlays ----
   setCaption(html: string): void {
-    this.caption.innerHTML = html;
+    if (html === this.lastCaption) return;
+    this.lastCaption = html;
+    if (html) this.caption.innerHTML = html;
     this.caption.classList.toggle('on', !!html);
   }
   toggleHelp(force?: boolean): void {
@@ -283,6 +287,10 @@ export class Hud {
     this.help.classList.remove('on');
     this.truth.classList.remove('on');
     return was;
+  }
+  setTourProgress(f: number): void {
+    this.tourBar.style.display = f < 0 ? 'none' : '';
+    (this.tourBar.firstChild as HTMLElement).style.width = (Math.max(0, f) * 100).toFixed(2) + '%';
   }
   setTouring(on: boolean): void {
     document.body.classList.toggle('touring', on);

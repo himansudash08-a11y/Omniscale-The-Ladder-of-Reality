@@ -153,3 +153,10 @@ body.touring .h-panel, body.touring .h-nav, body.touring .h-time, body.touring .
   .door { width: 90vw; padding: 14px; }
   .doors { bottom: 12vh; gap: 10px; }
 }
+
+.h-tourbar { position: absolute; left: 0; right: 0; bottom: 0; height: 26px; display: none; pointer-events: none !important; }
+body.touring .h-tourbar { display: block; }
+.h-tourbar i { position: absolute; left: 0; bottom: 0; height: 2px; background: var(--acc); box-shadow: 0 0 10px var(--acc); }
+.h-tourbar span { position: absolute; left: 50%; bottom: 7px; transform: translateX(-50%); font-size: 10px; letter-spacing: 0.2em; color: var(--dim); text-transform: uppercase; white-space: nowrap; }
+body.touring .h-crumb::before { content: '▶ GRAND TOUR · '; color: #fff; }
+body.touring .h-btns .btn:not(:first-child):not(:nth-child(2)) { display: none; }

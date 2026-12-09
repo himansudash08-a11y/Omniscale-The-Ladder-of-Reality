@@ -4,6 +4,8 @@ import { parseHash, toHash, routeKey, keyToRoute, type Route } from './core/rout
 import { findLevel, siblingsOf, WING_A, WING_B, HUB } from './levels/registry';
 import { TRUTH } from './content/truth';
 import { Q } from './core/quality';
+import { TourPlayer } from './core/tour';
+import { Music } from './core/audio';
 
 const hud = new Hud(document.getElementById('hud')!);
 hud.truthHtml = TRUTH;
@@ -15,6 +17,29 @@ try {
   throw e;
 }
 engine.siblings = siblingsOf;
+const tour = new TourPlayer(engine, hud, findLevel);
+const music = new Music();
+engine.onFrame = (dt) => tour.frame(dt);
+let lastWing = '';
+engine.onLevel = (def) => {
+  const mood = def.wing === 'a' ? 'a' : def.wing === 'b' ? 'b' : 'hub';
+  music.setMood(mood);
+  if (lastWing) music.whoosh();
+  lastWing = def.wing;
+};
+// audio needs a user gesture in most browsers; the tour itself runs with zero input
+const kick = () => music.start();
+addEventListener('pointerdown', kick);
+addEventListener('keydown', kick);
+// clicking the canvas during the tour drops you into free-explore at the current level
+engine.renderer.domElement.addEventListener('pointerdown', () => {
+  if (!tour.active || !engine.current) return;
+  const key = engine.current.def.key;
+  tour.stop();
+  route = keyToRoute(key, {});
+  history.replaceState(null, '', location.pathname + location.search + toHash(route));
+  hud.toast('Free explore — drag to orbit, WASD to fly, T resumes the tour, ? for help');
+});
 let route: Route = parseHash(location.hash);
 
 export function navigate(key: string, params: Record<string, string> = {}): void {
@@ -32,6 +57,12 @@ engine.onParam = () => {
 function applyRoute(): void {
   route = parseHash(location.hash);
   const key = routeKey(route);
+  if (key === 'tour') {
+    tour.start();
+    music.start();
+    return;
+  }
+  tour.stop();
   const def = findLevel(key) ?? HUB;
   engine.go(def, route.params);
 }
@@ -55,8 +86,14 @@ addEventListener('keydown', (e) => {
   const k = e.key;
   const lk = k.toLowerCase();
   if (k === 'Escape') {
-    if (!hud.closeOverlays() && cur.wing === 'tour') navigate('hub');
+    if (!hud.closeOverlays() && tour.active) navigate('hub');
     return;
+  }
+  if (lk === 'm') { hud.toast(music.toggleMute() ? 'Music muted' : 'Music on'); return; }
+  if (tour.active) {
+    if (k === 'ArrowRight') return tour.skip(1);
+    if (k === 'ArrowLeft') return tour.skip(-1);
+    if (k === ' ') { e.preventDefault(); tour.paused = !tour.paused; hud.toast(tour.paused ? 'Tour paused' : 'Tour playing'); return; }
   }
   if (k === '?' || k === '/') return hud.toggleHelp();
   if (lk === 'i') return hud.toggleTruth();
@@ -85,4 +122,5 @@ addEventListener('keydown', (e) => {
 applyRoute();
 engine.start();
 if (Q.test) hud.toast('Test mode: low quality');
-(window as any).omniscale = { engine, navigate };
+else if (!location.hash || location.hash === '#/hub') setTimeout(() => hud.toast('Press ? for keyboard help · T for the Grand Tour'), 1500);
+(window as any).omniscale = { engine, navigate, tour, music };
