@@ -37,6 +37,7 @@ export interface BodyRT {
   mat: THREE.ShaderMaterial | null;
   atmo?: THREE.Mesh;
   clouds?: THREE.Mesh;
+  aurora?: THREE.Mesh;
   ring?: THREE.Mesh;
   abs: Vec3; // display position, km, scene frame, float64
   rel: THREE.Vector3;
@@ -383,6 +384,11 @@ export class SolarSystem2 {
       tilt.add(rt.clouds);
       mat!.uniforms.tCloud.value = this.cloudBake.map;
       mat!.uniforms.uCloudOn.value = 1;
+      rt.aurora = new THREE.Mesh(UNIT_SPHERE(Math.min(seg, 128)), M.auroraMaterial());
+      rt.aurora.scale.setScalar(1.018); // ~110 km: the green 557.7 nm oxygen line
+      rt.aurora.frustumCulled = false;
+      rt.aurora.renderOrder = 3;
+      spin.add(rt.aurora);
     }
     if (def.ring) {
       const rm = M.ringMaterial();
@@ -625,7 +631,6 @@ export class SolarSystem2 {
     }
     this.byId.sun.spin.scale.setScalar(sunRT.rDisp);
     this.corona.scale.setScalar(sunRT.rDisp * 6);
-    this.corona.quaternion.copy(camera.quaternion).premultiply(sunRT.group.quaternion.clone().invert());
     (this.corona.material as THREE.ShaderMaterial).uniforms.uSize.value = 6;
     // corona is a child of the sun group (unrotated), so orienting it like the camera faces it to the viewer
     this.corona.quaternion.copy(camera.quaternion);
@@ -639,6 +644,13 @@ export class SolarSystem2 {
       if (b.mat) mats.push(b.mat);
       if (b.atmo) mats.push(b.atmo.material as THREE.ShaderMaterial);
       if (b.clouds) mats.push(b.clouds.material as THREE.ShaderMaterial);
+      if (b.aurora) {
+        const au = (b.aurora.material as THREE.ShaderMaterial).uniforms;
+        au.uTime.value = time;
+        // substorm cycle (~3 h) on top of a quieter baseline; fades in the deep future with the Sun's wind
+        au.uAct.value = (0.55 + 0.45 * Math.sin(days * 8 + Math.sin(days * 1.3) * 2)) * (Math.abs(t) < 2e9 ? 1 : 0.3);
+        mats.push(b.aurora.material as THREE.ShaderMaterial);
+      }
       if (b.ring) mats.push(b.ring.material as THREE.ShaderMaterial);
       if (b.def.id === 'mars') mats.push(this.phobosRing.material as THREE.ShaderMaterial);
       for (const m of mats) {

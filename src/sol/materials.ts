@@ -592,3 +592,48 @@ export function swarmMaterial(): THREE.ShaderMaterial {
     side: THREE.DoubleSide,
   });
 }
+
+// ---------------- Earth's aurorae (night-side auroral ovals around the geomagnetic poles) ----------------
+/** Geomagnetic north pole (IGRF-13, 2020): 80.7°N, 72.7°W, as a body-fixed unit vector (lon 0 on +X, east towards −Z). */
+export function geomagneticPole(): THREE.Vector3 {
+  const la = 80.7 * Math.PI / 180, lo = -72.7 * Math.PI / 180;
+  return new THREE.Vector3(Math.cos(la) * Math.cos(lo), Math.sin(la), -Math.cos(la) * Math.sin(lo));
+}
+
+export function auroraMaterial(): THREE.ShaderMaterial {
+  return new THREE.ShaderMaterial({
+    uniforms: { ...sharedUniforms(), uMag: { value: geomagneticPole() }, uTime: { value: 0 }, uAct: { value: 1 } },
+    vertexShader: /* glsl */ `varying vec3 vP; varying vec3 vWorld; varying vec3 vN;
+      void main(){ vP = normalize(position); vec4 w = modelMatrix*vec4(position,1.0); vWorld = w.xyz; vN = normalize(mat3(modelMatrix)*position); gl_Position = projectionMatrix*viewMatrix*w; }`,
+    fragmentShader: /* glsl */ `${NOISE}
+      ${PRE}
+      uniform vec3 uMag; uniform float uTime; uniform float uAct;
+      varying vec3 vP; varying vec3 vWorld; varying vec3 vN;
+      void main(){
+        float s = dot(vP, uMag);
+        float ml = degrees(asin(clamp(abs(s), 0.0, 1.0)));
+        // magnetic longitude around the dipole axis
+        vec3 a = normalize(cross(uMag, vec3(0.0,1.0,0.0)));
+        vec3 b = cross(uMag, a);
+        vec3 q = vP - uMag*s;
+        float ph = atan(dot(q, b), dot(q, a));
+        float wob = 1.6*sin(ph*3.0 + uTime*0.05) + 1.2*fbm(vec3(ph*2.0, uTime*0.03, s));
+        float band = exp(-pow((ml - 67.0 - wob)/(2.6 + 1.2*uAct), 2.0));
+        float rays = pow(fbm(vec3(ph*38.0, uTime*0.25, s*4.0)), 2.0)*2.2 + 0.25;
+        vec3 N = normalize(vN); vec3 L = normalize(uSunPos - vWorld); vec3 V = normalize(-vWorld);
+        float night = smoothstep(0.08, -0.22, dot(N, L));
+        float limb = min(4.0, 0.35/(abs(dot(N, V)) + 0.08));
+        float I = band*rays*night*limb*uAct;
+        if (I < 0.002) discard;
+        vec3 green = vec3(0.25, 1.0, 0.45), red = vec3(0.9, 0.2, 0.45);
+        vec3 col = mix(green, red, smoothstep(0.55, 1.2, rays))*I*0.9;
+        gl_FragColor = vec4(col, 0.0);
+      }`,
+    defines: { OCTAVES: 3 },
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.CustomBlending,
+    blendSrc: THREE.OneFactor,
+    blendDst: THREE.OneFactor,
+  });
+}

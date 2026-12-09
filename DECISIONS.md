@@ -55,3 +55,4 @@
 - v2 sol: event cards auto-appear when the cursor is within 1.2% of an event on the log bar at fast rates; clicking a tick pins it.
 - v2 sol: planet phases beyond ±5,000 yr are illustrative (orbits are chaotic over 10⁷ yr); stated in the truth panel.
 - v2 tour: added a 20 s observatory segment (now → white dwarf) and trimmed five segments to keep the loop ≤ 5 min.
+- v2 sol: Earth aurorae are an additive shell at ~110 km on the night side, ovals at 67° geomagnetic latitude around the IGRF-13 pole (80.7°N 72.7°W), with an illustrative ~3 h substorm cycle (MODEL).
