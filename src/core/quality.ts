@@ -5,7 +5,7 @@ const lowDevice = typeof navigator !== 'undefined' && /Mobi|Android/i.test(navig
 export const Q = {
   test,
   low: test || lowDevice,
-  pixelRatio: test ? 1 : Math.min(typeof devicePixelRatio !== 'undefined' ? devicePixelRatio : 1, lowDevice ? 1.5 : 2),
+  pixelRatio: test ? 1 : Math.min(typeof devicePixelRatio !== 'undefined' ? devicePixelRatio : 1, lowDevice ? 1.25 : 1.5),
   bloom: !test,
   octaves: test ? 3 : 5,
   stars: test ? 1500 : 7000,

@@ -218,8 +218,31 @@ export class Engine {
     loop();
   }
 
+  /** Adaptive resolution: keep ~60 fps on mid-range GPUs without a manual setting. */
+  private perfAcc = 0;
+  private perfN = 0;
+  private pr = Q.pixelRatio;
+  private adapt(dt: number): void {
+    if (Q.test || this.warpActive) return;
+    this.perfAcc += dt;
+    if (++this.perfN < 90) return;
+    const avg = this.perfAcc / this.perfN;
+    this.perfAcc = 0;
+    this.perfN = 0;
+    let next = this.pr;
+    if (avg > 1 / 45 && this.pr > 0.6) next = Math.max(0.6, this.pr - 0.2);
+    else if (avg < 1 / 58 && this.pr < Q.pixelRatio) next = Math.min(Q.pixelRatio, this.pr + 0.1);
+    if (next !== this.pr) {
+      this.pr = next;
+      this.renderer.setPixelRatio(next);
+      this.composer.setPixelRatio(next);
+      this.resize();
+    }
+  }
+
   private frame(dt: number): void {
     const t = this.elapsed;
+    this.adapt(dt);
     // transition timeline: 0→1 warp in (0.55 s), swap, 1→2 warp out (0.75 s)
     if (this.warpActive) {
       const before = this.warpT;
