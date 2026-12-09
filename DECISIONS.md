@@ -18,3 +18,9 @@
 - A9 phase space = real effective Kepler Hamiltonian H(r,p)=p²/2+L²/2r²−1/r with leapfrog (symplectic) flow; framed as a 2D slice of 6N-D phase space.
 - A10 uses the Bronstein/Okun c–G–ħ cube as a real backbone; the "space of all laws", landscape and swampland around it are tagged SPECULATIVE.
 - 4D viewer is an extra pill "4D" in Wing A nav (key V), tagged REAL with a note that it's exact maths, not a claim about physical space.
+- Humanity's power fixed at 1.9e13 W (K=0.7279→0.73); Milky Way luminosity 2.5e10 L☉ ≈ 9.6e36 W; Type I–III use Sagan's round 1e16/1e26/1e36 W; IV–VII continue the formula (+10 orders each) and carry an on-screen definition note.
+- Dyson swarm orbits are computed per-instance in the vertex shader (aOrb attribute), so 9,000 collectors cost no per-frame CPU; coverage slider maps to InstancedMesh.count.
+- B3 harvest spreads by distance-rank from the Sun (precomputed once), so "fraction harvested" doubles as a colonisation wavefront; expansion time uses D/v + hops×pause.
+- Type V panel states the honest limit: observable universe ordinary matter (~1.5e53 kg) × c² ÷ age ≈ 3e52 W ≪ 1e56 W.
+- Great Silence: real Planck-curve SED (λF_λ, normalised per component, equal-luminosity reasoning) with WISE W1–W4 bands; shell temperature from L/(4πR²σ).
+- Type VII is a raymarched KIFS fractal on a full-screen quad driven by the orbit camera matrices; explicitly labelled as symbolic, not a model.

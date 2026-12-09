@@ -21,6 +21,16 @@ export const TRUTH: Record<string, string> = {
 <tr><td>4D viewer</td><td><span class="tag tag-real">REAL</span></td><td>Exact geometry of 4D Euclidean space. In string theory the extra dimensions are tiny and curled up, not a large 4th direction you could rotate in.</td></tr>
 </table>
 <p class="dim">Key point: in physics, the 11 dimensions of M-theory are 10 spatial + 1 time, with 7 of them compactified. They are not a ladder of increasingly abstract “realities”.</p>`,
-  b: '',
+  b: `<h2>Wing B · What is actually true?</h2>
+<table>
+<tr><th>Claim</th><th>Status</th><th>Notes</th></tr>
+<tr><td>Humanity uses ~1.9×10¹³ W, K ≈ 0.73</td><td><span class="tag tag-real">REAL</span></td><td>World primary energy ≈ 600 EJ/yr (IEA/EI 2023–24). Sagan’s formula K = (log₁₀P − 6)/10.</td></tr>
+<tr><td>Type I = 10¹⁶ W, II = 10²⁶ W, III = 10³⁶ W</td><td><span class="tag tag-real">REAL</span> (definition)</td><td>Sagan’s round numbers. Kardashev’s 1964 originals were 4×10¹² W, 4×10²⁶ W and 4×10³⁷ W. The Sun emits 3.83×10²⁶ W, the Milky Way ~10³⁷ W.</td></tr>
+<tr><td>Dyson swarms, orbital rings, space elevators, star lifting, Shkadov thrusters</td><td><span class="tag tag-speculative">SPECULATIVE</span></td><td>Physically allowed concepts with real engineering papers behind them. None has been built; many face severe material and mass challenges.</td></tr>
+<tr><td>Waste-heat signatures</td><td><span class="tag tag-real">REAL</span> reasoning</td><td>Thermodynamics requires used energy to be radiated, typically in the mid-IR. Surveys (Ĝ, Hephaistos) have found no confirmed examples.</td></tr>
+<tr><td>Types IV–VII</td><td><span class="tag tag-speculative">SPECULATIVE</span></td><td>Not part of the original scale. Here: Sagan’s formula continued (10⁴⁶, 10⁵⁶, 10⁶⁶, 10⁷⁶ W). Type V already exceeds the mass-energy budget of the observable universe.</td></tr>
+<tr><td>Civilisations at any type</td><td><span class="tag tag-speculative">SPECULATIVE</span></td><td>We know of exactly one technological civilisation: us. The Fermi paradox / Great Silence is an open question.</td></tr>
+</table>
+<p class="dim">The Kardashev scale measures power, not wisdom, happiness or longevity. Energy growth also brings waste heat: at Type I, Earth’s own waste heat becomes a climate problem.</p>`,
   tour: '',
 };
