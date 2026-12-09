@@ -120,6 +120,7 @@ addEventListener('keydown', (e) => {
   if (cur.key === 'hub') {
     if (lk === 'a') return navigate(WING_A[0].key);
     if (lk === 'b') return navigate(WING_B[0].key);
+    if (lk === 's') return navigate('sol');
   }
   if (sibs.length) {
     const i = sibs.findIndex((s) => s.key === cur.key);

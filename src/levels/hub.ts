@@ -75,6 +75,8 @@ export const HUB: LevelDef = {
           <p>Earth and the Solar System through the 11 dimensions of M-theory — from a 1D line-world to colliding branes. Plus a real 4D-rotation viewer.</p></button>
         <button class="glass door b" data-go="b1"><small>Wing B · press B</small><h2>The Kardashev Ladder</h2>
           <p>Civilisations measured in watts: humanity at K≈0.73, then Type I to Type VII — Dyson swarms, harvested galaxies, and beyond.</p></button>
+        <button class="glass door s" data-go="sol"><small>Observatory · press S</small><h2>Solar System &amp; Future Engine</h2>
+          <p>Every planet, major moon and dwarf planet on real orbits, true or explorer scale — then drag time from 4.6 billion years ago to the far future.</p></button>
       </div>
       <div class="hub-tour"><button class="btn" data-go="tour">▶ Grand Tour (auto, ~4.5 min) · T</button></div>`);
     layer.querySelectorAll<HTMLElement>('[data-go]').forEach((b) => (b.onclick = () => ctx.hud.onNav?.(b.dataset.go!)));

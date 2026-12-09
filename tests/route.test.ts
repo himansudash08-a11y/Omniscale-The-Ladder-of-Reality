@@ -12,6 +12,7 @@ describe('URL-hash state', () => {
     { view: 'b', id: 'silence', params: { f: '0.50', r: '1.0', ir: '1' } },
     { view: 'a', id: '8', params: { G: '1.20', alpha: '0.80', note: 'a b&c=d/é' } },
     { view: 'tour', id: null, params: {} },
+    { view: 'sol', id: null, params: { t: '5.40000e+9', focus: 'comet:halley', branch: 'C', scale: 'true' } },
   ];
   for (const r of cases) {
     it(`round-trips ${toHash(r)}`, () => {

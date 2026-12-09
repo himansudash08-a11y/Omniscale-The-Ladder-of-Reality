@@ -46,3 +46,12 @@
 - v2 ephemeris: JPL Standish mean elements + Newton Kepler solver for planets and Pluto; secular rates frozen beyond ±5,000 yr (mean motion continues, illustrative). Truncated Meeus lunar theory (~0.3°) so eclipses line up; Earth offset from the barycentre by the Moon mass ratio.
 - v2 orientation: IAU WGCCRE pole RA/Dec + prime meridian W0+Ẇd for every body, so Saturn's ring tilt, Uranus's sideways spin and Earth's day/night geography are right for the date. Minor-moon orbital phases are illustrative (labelled).
 - v2 deep time: piecewise solar track (Sackmann 1993 / Schröder & Smith 2008 anchors), Mestel-like white-dwarf cooling, lunar recession ȧ∝a^-5.5 for the future but rhythmite anchors for the past (today's tides are anomalously strong), day length from Earth–Moon angular-momentum conservation; log timeline −4.6 Gyr … 10^110 yr.
+- v2 sol: Solar System + Future Engine is a third hub door (key S, route #/sol) as its own level, so Earth scenes in both wings stay untouched.
+- v2 sol: all custom materials are ShaderMaterials so glslang can compile-check them in vitest (no browser allowed in this environment).
+- v2 sol: floating origin — camera fixed at 0, bodies placed camera-relative from float64 km positions every frame.
+- v2 sol: clip planes follow the nearest surface (near = 0.3×gap); far = near×10¹³ only when EXT_clip_control reversed-Z is really active, else ×2×10⁷.
+- v2 sol: Explorer scale is the default (true scale renders planets as sub-pixel specks); toggle animates in ~2 s.
+- v2 sol: time rates are fixed steps (real time … 1 Gyr/s) plus a "log sweep" mode that crosses the whole log timeline in ~100 s.
+- v2 sol: event cards auto-appear when the cursor is within 1.2% of an event on the log bar at fast rates; clicking a tick pins it.
+- v2 sol: planet phases beyond ±5,000 yr are illustrative (orbits are chaotic over 10⁷ yr); stated in the truth panel.
+- v2 tour: added a 20 s observatory segment (now → white dwarf) and trimmed five segments to keep the loop ≤ 5 min.

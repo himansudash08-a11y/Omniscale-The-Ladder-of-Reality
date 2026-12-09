@@ -152,7 +152,7 @@ export class Hud {
 
   setLevel(def: LevelDef, siblings: LevelDef[]): void {
     document.body.dataset.wing = def.wing;
-    const wingName = def.wing === 'a' ? 'Wing A · The Dimensional Ladder' : def.wing === 'b' ? 'Wing B · The Kardashev Ladder' : def.wing === 'tour' ? 'Grand Tour' : 'Hub';
+    const wingName = def.wing === 'a' ? 'Wing A · The Dimensional Ladder' : def.wing === 'b' ? 'Wing B · The Kardashev Ladder' : def.wing === 's' ? 'Observatory · Solar System & Future Engine' : def.wing === 'tour' ? 'Grand Tour' : 'Hub';
     this.crumb.textContent = wingName;
     this.title.textContent = def.title;
     this.subtitle.textContent = def.subtitle;

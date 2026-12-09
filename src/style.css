@@ -189,3 +189,63 @@ body.crisp .r-land.earth i { box-shadow: none; }
 body.crisp .h-caption { text-shadow: 0 1px 3px #000, 0 0 1px #000; }
 body.crisp, body.crisp * { text-rendering: geometricPrecision; }
 .c-rv, .t-label, .r-val { font-variant-numeric: tabular-nums; }
+
+/* ---------- Observatory: Solar System & Future Engine ---------- */
+body[data-wing='s'] { --acc: #7dffcf; --acc2: #9fd8ff; --acc-rgb: 125, 255, 207; }
+.door.s { border-color: rgba(125, 255, 207, 0.45); }
+.door.s small, .door.s h2 { color: #7dffcf; }
+.door.s:hover { box-shadow: 0 0 40px rgba(125, 255, 207, 0.3); }
+.sol-ui { position: fixed; inset: 0; pointer-events: none; font-variant-numeric: tabular-nums; }
+.sol-ui .glass { pointer-events: auto; }
+.sol-labels { position: absolute; inset: 0; overflow: hidden; }
+.sol-label { position: absolute; left: 0; top: 0; pointer-events: auto; cursor: pointer; white-space: nowrap; font-size: 11px; letter-spacing: 0.06em; color: #d9e4f5; padding: 1px 6px; border-radius: 3px; text-shadow: 0 0 3px #000, 0 0 2px #000; display: flex; align-items: center; gap: 5px; will-change: transform; }
+.sol-label i { width: 6px; height: 6px; border-radius: 50%; display: inline-block; }
+.sol-label:hover, .sol-label.focus { color: #fff; background: rgba(10, 20, 30, 0.6); outline: 1px solid rgba(var(--acc-rgb), 0.6); }
+.sol-card { position: absolute; right: 16px; top: 74px; width: 300px; max-height: calc(100vh - 300px); overflow: auto; padding: 12px 14px; font-size: 12px; }
+.sc-h { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+.sc-h b { font-size: 15px; font-weight: 500; color: #fff; }
+.sc-h i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.sc-k { color: #8fa0bb; font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; }
+.sol-card table { width: 100%; border-collapse: collapse; }
+.sol-card td { padding: 2px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+.sol-card td:first-child { color: #8fa0bb; }
+.sol-card td:last-child { text-align: right; color: #e6eefc; }
+.sc-c, .sc-f { color: #aab6cc; line-height: 1.45; margin: 8px 0 0; }
+.sc-btns { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 10px; }
+.sc-btns .btn, .sol-ev .btn { font-size: 11px; padding: 4px 8px; }
+.sol-ev { position: absolute; right: 16px; bottom: 150px; width: 340px; padding: 12px 14px; font-size: 12px; line-height: 1.45; }
+.sol-ev .ev-r { color: var(--acc); font-size: 11px; letter-spacing: 0.04em; }
+.sol-ev .ev-u { color: #aab6cc; }
+.sol-bar { position: absolute; left: 16px; right: 16px; bottom: 14px; padding: 8px 12px 6px; }
+.sol-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.sol-b { min-width: 30px; padding: 3px 8px; }
+.sol-rate { min-width: 72px; text-align: center; color: var(--acc); font-size: 12px; }
+.sol-t { margin-left: auto; margin-right: 8px; font-size: 16px; color: #fff; letter-spacing: 0.03em; min-width: 150px; text-align: right; }
+.sol-track { position: relative; height: 26px; margin-top: 7px; cursor: ew-resize; touch-action: none; }
+.sol-bands { position: absolute; inset: 6px 0 6px 0; border-radius: 3px; overflow: hidden; background: rgba(255, 255, 255, 0.04); }
+.sol-band { position: absolute; top: 0; bottom: 0; opacity: 0.32; font-size: 9px; line-height: 14px; color: #fff; text-indent: 4px; overflow: hidden; white-space: nowrap; border-right: 1px solid rgba(0, 0, 0, 0.5); }
+.sol-ticks { position: absolute; inset: 0; }
+.sol-tick { position: absolute; top: 2px; width: 3px; height: 22px; margin-left: -1.5px; border-radius: 1px; cursor: pointer; background: #6dffa8; opacity: 0.85; }
+.sol-tick.model { background: #5ad7ff; }
+.sol-tick.spec { background: #ff6bd5; }
+.sol-tick:hover { transform: scaleX(2); opacity: 1; }
+.sol-cursor { position: absolute; top: -2px; bottom: -2px; width: 2px; margin-left: -1px; background: #fff; box-shadow: 0 0 6px var(--acc); pointer-events: none; }
+.sol-axis { position: relative; height: 14px; font-size: 9px; color: #7f8ba3; }
+.sol-axis span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+.sol-stats { display: flex; gap: 18px; flex-wrap: wrap; font-size: 11px; color: #aab6cc; margin-top: 2px; }
+.sol-stats b { color: var(--acc); font-weight: 500; margin-right: 3px; }
+.sol-tree { position: absolute; left: 50%; bottom: 150px; transform: translateX(-50%); width: min(620px, 92vw); padding: 12px 14px; font-size: 12px; }
+.tree-body { display: flex; gap: 10px; align-items: flex-start; }
+.tree-list { display: flex; flex-direction: column; gap: 3px; flex: 1; }
+.tree-b { text-align: left; font-size: 11.5px; padding: 3px 8px; display: flex; align-items: center; gap: 7px; }
+.tree-b i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.tree-fates { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 10px; }
+.tree-g { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; }
+.tree-g span { color: #8fa0bb; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.1em; margin-right: 4px; }
+.tree-g .btn { font-size: 11px; padding: 3px 8px; }
+.tree-note { color: #8fa0bb; font-size: 11px; line-height: 1.45; margin: 8px 0 0; }
+.btn.chip { font-size: 11px; padding: 3px 7px; margin: 2px; }
+@media (max-width: 820px) { .sol-card { width: 230px; top: 64px; } .sol-ev { width: 260px; bottom: 170px; } .sol-t { min-width: 0; font-size: 13px; } }
+.tag.sm { font-size: 9.5px; padding: 2px 6px; }
+body.touring .sol-card, body.touring .sol-tree, body.touring .sol-row .btn { display: none; }
+body.touring .sol-labels { pointer-events: none; }

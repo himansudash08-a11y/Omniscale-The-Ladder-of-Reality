@@ -184,7 +184,7 @@ export class Engine {
       this.warpT = 0;
       this.warp.enabled = true;
     }
-    const tint = def.wing === 'a' ? [0.3, 0.9, 1.0] : def.wing === 'b' ? [1.0, 0.7, 0.3] : [0.75, 0.8, 1.0];
+    const tint = def.wing === 'a' ? [0.3, 0.9, 1.0] : def.wing === 'b' ? [1.0, 0.7, 0.3] : def.wing === 's' ? [0.55, 1.0, 0.8] : [0.75, 0.8, 1.0];
     (this.warp.uniforms.uTint.value as THREE.Color).setRGB(tint[0], tint[1], tint[2]);
   }
 

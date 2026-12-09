@@ -19,6 +19,8 @@ import { B2 } from './b/b2';
 import { B3 } from './b/b3';
 import { B4, B5, B6, B7 } from './b/b4to7';
 import { SILENCE } from './b/silence';
+import { SOL } from './s/sol';
+export { SOL };
 
 const A_TITLES = ['1D · Line-world', '2D · Flatland', '3D', '4D · Time', '5D · Kaluza–Klein', '6D+ · Calabi–Yau', '7D · Branching histories', '8D · Landscape of universes', '9D · Phase space', '10D · Space of laws', '11D · M-theory branes'];
 
@@ -28,7 +30,7 @@ export const WING_B: LevelDef[] = [B1, B2, B3, B4, B5, B6, B7];
 export const EXTRA_A: LevelDef[] = [A4D];
 export const EXTRA_B: LevelDef[] = [SILENCE];
 
-export const ALL: LevelDef[] = [HUB, ...WING_A, ...EXTRA_A, ...WING_B, ...EXTRA_B];
+export const ALL: LevelDef[] = [HUB, ...WING_A, ...EXTRA_A, ...WING_B, ...EXTRA_B, SOL];
 
 export function findLevel(key: string): LevelDef | undefined {
   return ALL.find((l) => l.key === key);
