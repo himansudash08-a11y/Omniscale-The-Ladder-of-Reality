@@ -43,3 +43,5 @@
 - v2 stars: catalogue approximation (66 real bright stars + magnitude-distributed fill, B−V colours) drawn as analytically antialiased point discs; Points kept instead of instanced quads because the disc is pixel-exact either way and v1 call sites keep their uniforms.
 - v2 keys: O = Graphics panel, C = Crisp/Cinematic (G stays Great Silence).
 - v2 Earth geography: real Natural Earth 1:50m land mask (public domain, via world-atlas topojson) rasterised offline by scripts/gen-landmask.py to a 2048×1024 RLE string (28 KB) — no runtime network, no new runtime dependency.
+- v2 ephemeris: JPL Standish mean elements + Newton Kepler solver for planets and Pluto; secular rates frozen beyond ±5,000 yr (mean motion continues, illustrative). Truncated Meeus lunar theory (~0.3°) so eclipses line up; Earth offset from the barycentre by the Moon mass ratio.
+- v2 orientation: IAU WGCCRE pole RA/Dec + prime meridian W0+Ẇd for every body, so Saturn's ring tilt, Uranus's sideways spin and Earth's day/night geography are right for the date. Minor-moon orbital phases are illustrative (labelled).
