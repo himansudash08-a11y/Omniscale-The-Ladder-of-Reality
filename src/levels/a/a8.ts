@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import type { LevelDef } from '../../core/types';
-import { Earth, makeSun, starfield } from '../../scenes/common';
+import { Earth, makeSun, starfield, textSprite } from '../../scenes/common';
 
 /** Toy scalings for a universe with modified constants (fixed stellar mass and orbit). See README. */
 export function universe(g: number, alpha: number, lambda: number) {
@@ -51,6 +51,18 @@ export const A8: LevelDef = {
     sun.group.position.copy(sunPos);
     sun.glow.scale.setScalar(200);
     scene.add(sun.group);
+    // compare mode: a reference Earth from our universe, side by side
+    const ref = new Earth({ radius: 3, seg: 96 });
+    ref.u.uSunCol.value.copy(blackbody(5772));
+    scene.add(ref.group);
+    const lblRef = textSprite('OUR UNIVERSE', '#7dffb4', 0.7);
+    const lblMod = textSprite('MODIFIED CONSTANTS', '#ff9ae6', 0.7);
+    lblRef.position.y = 3.9;
+    lblMod.position.y = 3.9;
+    ref.group.add(lblRef);
+    earth.group.add(lblMod);
+    let compare = ctx.params.cmp === '1';
+    let split = compare ? 1 : 0;
     let g = parseFloat(ctx.params.G ?? '1');
     let al = parseFloat(ctx.params.alpha ?? '1');
     let lam = parseFloat(ctx.params.L ?? '1');
@@ -59,6 +71,7 @@ export const A8: LevelDef = {
     ctx.hud.slider('Gravity G', { min: 0.5, max: 1.6, step: 0.01, value: g, fmt: log }, (v) => { g = v; ctx.setParam('G', v.toFixed(2)); });
     ctx.hud.slider('Fine-structure α (1/137)', { min: 0.5, max: 2, step: 0.01, value: al, fmt: log }, (v) => { al = v; ctx.setParam('alpha', v.toFixed(2)); });
     const lamS = ctx.hud.slider('Cosmological constant Λ (log)', { min: 0, max: 4, step: 0.01, value: Math.log10(lam), fmt: (v) => log(Math.pow(10, v)) }, (v) => { lam = Math.pow(10, v); ctx.setParam('L', lam.toFixed(1)); });
+    ctx.hud.toggle('Compare side by side with our universe', compare, (v) => { compare = v; ctx.setParam('cmp', v ? 1 : null); if (v) { ctx.camera.position.set(0, 3, 21); ctx.controls.target.set(0, 0, 0); } });
     ctx.hud.button('Reset to our universe', () => { g = 1; al = 1; lam = 1; ctx.setParam('G', null); ctx.setParam('alpha', null); ctx.setParam('L', null); });
     const rL = ctx.hud.readout('Sun’s luminosity');
     const rT = ctx.hud.readout('Earth’s mean temperature');
@@ -66,7 +79,7 @@ export const A8: LevelDef = {
     const rS = ctx.hud.readout('Galaxies that form');
     const verdict = ctx.hud.readout('Verdict', 'big');
     void lamS;
-    ctx.camera.position.set(5, 2, 11);
+    ctx.camera.position.set(compare ? 0 : 5, compare ? 3 : 2, compare ? 21 : 11);
     ctx.controls.target.set(0, 0, 0);
     const cur = { sea: 0.02, ice: 0.78, green: 1, cloud: 1, sunI: 1.6, star: 1 };
     const sunCol = new THREE.Color();
@@ -102,6 +115,12 @@ export const A8: LevelDef = {
         (stars.material as THREE.ShaderMaterial).uniforms.uTime.value = t;
         sun.u.uTime.value = t;
         earth.update(ctx.time.days, sunPos, t);
+        split += ((compare ? 1 : 0) - split) * Math.min(1, dt * 3);
+        ref.group.visible = lblRef.visible = lblMod.visible = split > 0.02;
+        earth.group.position.x = split * 3.6;
+        ref.group.position.x = -split * 3.6;
+        ref.update(ctx.time.days, sunPos, t);
+        if (!ctx.touring && split > 0.02) ctx.controls.minDistance = 4 + split * 8;
         rL.set(`${U.L.toFixed(U.L < 10 ? 2 : 0)} L☉ · ${U.Tstar.toFixed(0)} K`);
         rT.set(`${(T - 273.15).toFixed(0)} °C${T > 373 ? ' (oceans boil)' : T < 273 ? ' (snowball)' : ''}`);
         rLife.set(U.life >= 1 ? `${U.life.toFixed(1)} billion yr` : `${(U.life * 1000).toFixed(0)} million yr${U.life < 1 ? ' (too short?)' : ''}`);
@@ -109,9 +128,10 @@ export const A8: LevelDef = {
         verdict.set(U.habitable ? '<span style="color:#7dffb4">Earth-like life plausible</span>' : `<span style="color:#ff8aa0">${!U.chem ? 'Chemistry unrecognisable' : !U.water ? 'No liquid water' : U.life <= 1 ? 'Sun dies too young' : 'Dark, empty sky'}</span>`);
       },
       tourCamera(p) {
+        compare = p > 0.2;
         g = p < 0.33 ? 1 : p < 0.66 ? 1 + (p - 0.33) * 1.2 : 1;
         lam = p > 0.66 ? Math.pow(10, (p - 0.66) * 9) : 1;
-        ctx.camera.position.set(5 + p * 3, 2, 11 - p * 2);
+        ctx.camera.position.set(2 + p * 2, 3, 19 - p * 2);
         ctx.controls.target.set(0, 0, 0);
       },
     };
