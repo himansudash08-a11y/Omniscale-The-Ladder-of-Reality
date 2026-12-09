@@ -89,3 +89,23 @@ uniform mat4 viewMatrix; uniform vec3 cameraPosition; uniform bool isOrthographi
 ${resolve(m.fragmentShader)}`;
   return { vert, frag };
 }
+
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
+export const hasGlslang = (() => { try { execFileSync('glslangValidator', ['--version'], { stdio: 'ignore' }); return true; } catch { return false; } })();
+const glslDir = hasGlslang ? mkdtempSync(join(tmpdir(), 'omni-glsl2-')) : '';
+let glslN = 0;
+/** Compile a ShaderMaterial with glslangValidator (no-op if unavailable); throws with the log on error. */
+export function compileShader(m: THREE.ShaderMaterial, instanced: boolean, label: string): void {
+  if (!hasGlslang) return;
+  const { vert, frag } = shaderSources(m, instanced);
+  for (const [src, ext] of [[vert, 'vert'], [frag, 'frag']] as const) {
+    const f = join(glslDir, `m${++glslN}.${ext}`);
+    writeFileSync(f, src);
+    try { execFileSync('glslangValidator', [f], { encoding: 'utf8' }); }
+    catch (e: any) { throw new Error(`${label} ${ext} shader failed:\n${e.stdout}`); }
+  }
+}
